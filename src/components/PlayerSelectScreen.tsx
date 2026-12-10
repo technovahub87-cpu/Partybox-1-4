@@ -50,11 +50,11 @@ const MODE_OPTIONS: ModeOption[] = [
     title: '1 Player',
     subtitle: 'Solo vs Smart AI Bots',
     badgeText: 'P1 Red + AI Opponents',
-    accentHex: '#FB7185',
-    metallicRimHex: '#FCA5A5',
-    cardBg: 'linear-gradient(145deg, #271019 0%, #160B12 100%)',
-    cardActiveBg: 'linear-gradient(145deg, #421223 0%, #1F0B15 100%)',
-    glowRgba: 'rgba(255, 59, 92, 0.38)',
+    accentHex: '#14b8a6',
+    metallicRimHex: 'var(--mode-1p-border)',
+    cardBg: 'var(--mode-1p-bg)',
+    cardActiveBg: 'var(--mode-1p-bg)',
+    glowRgba: 'rgba(20, 184, 166, 0.36)',
   },
   {
     id: '2p',
@@ -63,11 +63,11 @@ const MODE_OPTIONS: ModeOption[] = [
     title: '2 Players',
     subtitle: 'Head-to-Head Couch Duel',
     badgeText: 'P1 Red vs P2 Blue',
-    accentHex: '#38BDF8',
-    metallicRimHex: '#BAE6FD',
-    cardBg: 'linear-gradient(145deg, #0D2033 0%, #0B131E 100%)',
-    cardActiveBg: 'linear-gradient(145deg, #10324F 0%, #0C1A2B 100%)',
-    glowRgba: 'rgba(56, 189, 248, 0.38)',
+    accentHex: '#8b5cf6',
+    metallicRimHex: 'var(--mode-2p-border)',
+    cardBg: 'var(--mode-2p-bg)',
+    cardActiveBg: 'var(--mode-2p-bg)',
+    glowRgba: 'rgba(139, 92, 246, 0.36)',
   },
   {
     id: '3p',
@@ -76,11 +76,11 @@ const MODE_OPTIONS: ModeOption[] = [
     title: '3 Players',
     subtitle: 'Triple Threat Free-for-All',
     badgeText: 'P1 Red · P2 Blue · P3 Green',
-    accentHex: '#4ADE80',
-    metallicRimHex: '#BBF7D0',
-    cardBg: 'linear-gradient(145deg, #0D2518 0%, #0A1610 100%)',
-    cardActiveBg: 'linear-gradient(145deg, #113D25 0%, #0C2016 100%)',
-    glowRgba: 'rgba(34, 197, 94, 0.38)',
+    accentHex: '#f97316',
+    metallicRimHex: 'var(--mode-3p-border)',
+    cardBg: 'var(--mode-3p-bg)',
+    cardActiveBg: 'var(--mode-3p-bg)',
+    glowRgba: 'rgba(249, 115, 22, 0.36)',
   },
   {
     id: '4p',
@@ -89,11 +89,11 @@ const MODE_OPTIONS: ModeOption[] = [
     title: '4 Players',
     subtitle: 'Full Party Box Chaos',
     badgeText: 'P1 Red · P2 Blue · P3 Green · P4 Yellow',
-    accentHex: '#FACC15',
-    metallicRimHex: '#FEF08A',
-    cardBg: 'linear-gradient(145deg, #2A200B 0%, #17130A 100%)',
-    cardActiveBg: 'linear-gradient(145deg, #45320C 0%, #221A09 100%)',
-    glowRgba: 'rgba(250, 204, 21, 0.38)',
+    accentHex: '#ec4899',
+    metallicRimHex: 'var(--mode-4p-border)',
+    cardBg: 'var(--mode-4p-bg)',
+    cardActiveBg: 'var(--mode-4p-bg)',
+    glowRgba: 'rgba(236, 72, 153, 0.38)',
   },
   {
     id: '2v2',
@@ -102,11 +102,11 @@ const MODE_OPTIONS: ModeOption[] = [
     title: '2 vs 2',
     subtitle: 'Co-op Duo vs Duo Showdown',
     badgeText: 'Team A (P1+P3) vs Team B (P2+P4)',
-    accentHex: '#C084FC',
-    metallicRimHex: '#E9D5FF',
-    cardBg: 'linear-gradient(145deg, #231236 0%, #140D1E 100%)',
-    cardActiveBg: 'linear-gradient(145deg, #381959 0%, #1C0F2C 100%)',
-    glowRgba: 'rgba(192, 132, 252, 0.4)',
+    accentHex: '#38bdf8',
+    metallicRimHex: 'var(--mode-2v2-border)',
+    cardBg: 'var(--mode-2v2-bg)',
+    cardActiveBg: 'var(--mode-2v2-bg)',
+    glowRgba: 'rgba(56, 189, 248, 0.38)',
   },
   {
     id: 'party',
@@ -115,11 +115,11 @@ const MODE_OPTIONS: ModeOption[] = [
     title: 'Party Mode',
     subtitle: 'Quick 4-Game Party Run',
     badgeText: '4 Random Playable Games · Live Points',
-    accentHex: '#FB923C',
-    metallicRimHex: '#FED7AA',
-    cardBg: 'linear-gradient(145deg, #2D170B 0%, #180E0A 100%)',
-    cardActiveBg: 'linear-gradient(145deg, #4B220E 0%, #24120B 100%)',
-    glowRgba: 'rgba(251, 146, 60, 0.42)',
+    accentHex: '#eab308',
+    metallicRimHex: 'var(--mode-party-border)',
+    cardBg: 'var(--mode-party-bg)',
+    cardActiveBg: 'var(--mode-party-bg)',
+    glowRgba: 'rgba(234, 179, 8, 0.4)',
   },
 ];
 
@@ -268,11 +268,8 @@ export const PlayerSelectScreen: React.FC<PlayerSelectScreenProps> = ({
                         {[PLAYER_SLOTS[0], PLAYER_SLOTS[2]].map((slot) => (
                           <span
                             key={slot.id}
-                            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border-2 font-display text-xs font-extrabold shadow-md"
+                            className={`player-badge-round p${slot.id} flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center font-display text-xs font-extrabold`}
                             style={{
-                              background: slot.metallicGradient,
-                              borderColor: slot.metallicRim,
-                              boxShadow: `0 4px 12px ${slot.glowRgba}, inset 0 1px 2px rgba(255,255,255,0.55)`,
                               color: slot.id === 3 ? '#052E16' : '#FFFFFF',
                               textShadow:
                                 slot.id === 3
@@ -284,18 +281,15 @@ export const PlayerSelectScreen: React.FC<PlayerSelectScreenProps> = ({
                           </span>
                         ))}
                       </div>
-                      <span className="px-1 font-display text-[11px] font-extrabold text-purple-300">
+                      <span className="px-1 font-display text-[11px] font-extrabold text-sky-300">
                         VS
                       </span>
                       <div className="flex items-center gap-1.5">
                         {[PLAYER_SLOTS[1], PLAYER_SLOTS[3]].map((slot) => (
                           <span
                             key={slot.id}
-                            className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border-2 font-display text-xs font-extrabold shadow-md"
+                            className={`player-badge-round p${slot.id} flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center font-display text-xs font-extrabold`}
                             style={{
-                              background: slot.metallicGradient,
-                              borderColor: slot.metallicRim,
-                              boxShadow: `0 4px 12px ${slot.glowRgba}, inset 0 1px 2px rgba(255,255,255,0.55)`,
                               color: slot.id === 4 ? '#422006' : '#FFFFFF',
                               textShadow:
                                 slot.id === 4
@@ -313,11 +307,8 @@ export const PlayerSelectScreen: React.FC<PlayerSelectScreenProps> = ({
                       {slotsForOption.map((slot) => (
                         <div
                           key={slot.id}
-                          className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border-2 font-display text-xs font-extrabold shadow-md"
+                          className={`player-badge-round p${slot.id} flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center font-display text-xs font-extrabold`}
                           style={{
-                            background: slot.metallicGradient,
-                            borderColor: slot.metallicRim,
-                            boxShadow: `0 4px 12px ${slot.glowRgba}, inset 0 1px 2px rgba(255,255,255,0.55)`,
                             color: slot.id === 4 ? '#422006' : slot.id === 3 ? '#052E16' : '#FFFFFF',
                             textShadow:
                               slot.id === 4 || slot.id === 3
@@ -386,7 +377,7 @@ export const PlayerSelectScreen: React.FC<PlayerSelectScreenProps> = ({
                   <button
                     type="button"
                     onClick={onStartPartyRun}
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-amber-300/60 bg-gradient-to-r from-[#FF3B5C] via-[#F97316] to-[#FACC15] px-6 py-3 font-display text-base font-extrabold text-slate-950 shadow-[0_8px_28px_rgba(249,115,22,0.45)] transition-all duration-150 hover:brightness-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="btn-play-metallic inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-6 py-3 font-display text-base whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
                   >
                     <Sparkles className="h-4 w-4" aria-hidden="true" />
                     <span>Start Party Run</span>
@@ -396,7 +387,7 @@ export const PlayerSelectScreen: React.FC<PlayerSelectScreenProps> = ({
                 <button
                   type="button"
                   onClick={onContinue}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl border border-sky-300/40 bg-gradient-to-r from-[#2D8CFF] to-[#38BDF8] px-6 py-3 font-display text-base font-bold text-white shadow-[0_8px_28px_rgba(45,140,255,0.45)] transition-all duration-150 hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="btn-play-metallic inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl px-6 py-3 font-display text-base whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
                 >
                   <span>Enter Game Lobby</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

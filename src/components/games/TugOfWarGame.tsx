@@ -643,15 +643,16 @@ export const TugOfWarGame: React.FC<ActiveGameProps> = ({
         onPointerCancel={() => setPressedPads((p) => ({ ...p, [slotId]: false }))}
         onPointerLeave={() => setPressedPads((p) => ({ ...p, [slotId]: false }))}
         style={{
-          background: slot.metallicGradient,
-          borderColor: pressed ? '#FACC15' : slot.metallicRim,
-          boxShadow: pressed
-            ? `0 0 34px ${slot.hex}, inset 0 2px 6px rgba(255,255,255,0.65)`
-            : `0 6px 22px ${slot.glowRgba}, inset 0 1px 3px rgba(255,255,255,0.5)`,
+          ...(pressed
+            ? {
+                borderColor: '#FACC15',
+                boxShadow: `0 0 34px ${slot.hex}, inset 0 2px 6px rgba(255,255,255,0.65)`,
+              }
+            : {}),
           color: slotId === 4 ? '#422006' : slotId === 3 ? '#052E16' : '#FFFFFF',
           touchAction: 'none',
         }}
-        className={`${posClass} z-20 flex h-20 w-20 sm:h-24 sm:w-24 flex-col items-center justify-center rounded-full border-2 font-display font-extrabold transition-transform select-none cursor-pointer active:scale-95`}
+        className={`${posClass} corner-pad-round p${slotId} z-20 flex h-20 w-20 sm:h-24 sm:w-24 flex-col items-center justify-center font-display font-extrabold transition-transform select-none cursor-pointer active:scale-95`}
       >
         <div className="text-xs sm:text-sm font-extrabold">
           {slot.label} {labelSide}
@@ -665,7 +666,7 @@ export const TugOfWarGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#080412]">
+    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#0B0B10]">
       <GameTopBar
         title="Tug of War"
         subtitle={

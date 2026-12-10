@@ -51,7 +51,7 @@ export const StatsModal: React.FC<StatsModalProps> = ({ stats, onClose, onResetS
       onClick={onClose}
     >
       <div
-        className="arcade-scroll max-h-[88dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-amber-400/30 bg-[#140E2E] p-6 shadow-[0_24px_64px_rgba(9,5,20,0.9)]"
+        className="arcade-scroll max-h-[88dvh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-amber-400/35 bg-[#14141D] p-6 shadow-[0_24px_64px_rgba(0,0,0,0.9)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -73,7 +73,7 @@ export const StatsModal: React.FC<StatsModalProps> = ({ stats, onClose, onResetS
             type="button"
             onClick={onClose}
             aria-label="Close trophies and stats"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-sky-400 cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-amber-400 cursor-pointer"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -81,19 +81,19 @@ export const StatsModal: React.FC<StatsModalProps> = ({ stats, onClose, onResetS
 
         {/* Summary Metrics */}
         <div className="mt-5 grid grid-cols-3 gap-3">
-          <div className="rounded-xl border border-white/10 bg-[#0D0821] p-3.5">
+          <div className="rounded-xl border border-white/10 bg-[#0D0D14] p-3.5">
             <div className="text-xs text-slate-400">Total Wins</div>
             <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
               {totalWins}
             </div>
           </div>
-          <div className="rounded-xl border border-white/10 bg-[#0D0821] p-3.5">
+          <div className="rounded-xl border border-white/10 bg-[#0D0D14] p-3.5">
             <div className="text-xs text-slate-400">Trophies</div>
             <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-amber-300">
               {unlockedCount}/{trophies.length}
             </div>
           </div>
-          <div className="rounded-xl border border-white/10 bg-[#0D0821] p-3.5">
+          <div className="rounded-xl border border-white/10 bg-[#0D0D14] p-3.5">
             <div className="text-xs text-slate-400">Saved Games</div>
             <div className="mt-1 font-mono text-2xl font-bold tabular-nums text-sky-300">
               {stats.bookmarkedGames.length}/{GAMES_CATALOG.length}
@@ -110,14 +110,13 @@ export const StatsModal: React.FC<StatsModalProps> = ({ stats, onClose, onResetS
             {PLAYER_SLOTS.map((slot) => (
               <div
                 key={slot.id}
-                className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0D0821] p-3"
+                className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0D0D14] p-3"
               >
                 <div className="flex items-center gap-2.5">
                   <span
-                    className="flex h-8 w-8 items-center justify-center rounded-lg font-display text-xs font-extrabold"
+                    className={`player-badge-round p${slot.id} flex h-8 w-8 items-center justify-center font-display text-xs font-extrabold`}
                     style={{
-                      backgroundColor: slot.hex,
-                      color: slot.id === 4 || slot.id === 3 ? '#090514' : '#FFFFFF',
+                      color: slot.id === 4 ? '#422006' : slot.id === 3 ? '#052E16' : '#FFFFFF',
                     }}
                   >
                     {slot.label}

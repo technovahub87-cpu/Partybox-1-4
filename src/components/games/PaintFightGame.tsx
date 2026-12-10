@@ -640,7 +640,7 @@ export const PaintFightGame: React.FC<ActiveGameProps> = ({
     return (
       <div
         key={slotId}
-        className={`${posClass} z-20 flex items-center gap-2 rounded-2xl border border-white/15 bg-[#090514]/80 p-2 backdrop-blur-md`}
+        className={`${posClass} z-20 flex items-center gap-2 rounded-2xl border border-white/15 bg-[#0D0D14]/86 p-2 backdrop-blur-md`}
         style={{ borderColor: `${slot.hex}88`, touchAction: 'none' }}
       >
         <div
@@ -653,10 +653,8 @@ export const PaintFightGame: React.FC<ActiveGameProps> = ({
           style={{ borderColor: slot.metallicRim, touchAction: 'none' }}
         >
           <span
-            className="h-7 w-7 rounded-full border shadow-md transition-transform duration-75"
+            className={`corner-pad-round p${slotId} h-7 w-7 transition-transform duration-75`}
             style={{
-              background: slot.metallicGradient,
-              borderColor: slot.metallicRim,
               transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
             }}
           />
@@ -670,13 +668,10 @@ export const PaintFightGame: React.FC<ActiveGameProps> = ({
             burstReqRef.current[slotId] = true;
           }}
           style={{
-            background: slot.metallicGradient,
-            borderColor: slot.metallicRim,
-            boxShadow: `0 4px 16px ${slot.glowRgba}, inset 0 1px 2px rgba(255,255,255,0.5)`,
             color: slot.id === 4 ? '#422006' : slot.id === 3 ? '#052E16' : '#FFFFFF',
             touchAction: 'none',
           }}
-          className="flex h-14 w-14 flex-col items-center justify-center rounded-full border-2 font-display text-[10px] font-extrabold shadow-md active:scale-95 cursor-pointer"
+          className={`corner-pad-round p${slotId} flex h-14 w-14 flex-col items-center justify-center font-display text-[10px] font-extrabold active:scale-95 cursor-pointer`}
         >
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           <span>SPLASH</span>
@@ -686,7 +681,7 @@ export const PaintFightGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#080412]">
+    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#0B0B10]">
       <GameTopBar
         title="Paint Fight"
         subtitle="Drag pad or steer keys · Tap Splash for paint burst"
@@ -710,7 +705,7 @@ export const PaintFightGame: React.FC<ActiveGameProps> = ({
       />
 
       <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-3 py-1.5">
-        <div className="flex h-3 flex-1 overflow-hidden rounded-full border border-white/15 bg-[#120C28]">
+        <div className="flex h-3 flex-1 overflow-hidden rounded-full border border-white/15 bg-[#15151E]">
           {coverage.map((c) => (
             <div
               key={c.id}
@@ -728,10 +723,8 @@ export const PaintFightGame: React.FC<ActiveGameProps> = ({
             return (
               <span key={c.id} className="inline-flex items-center gap-1 font-bold text-white">
                 <span
-                  className="flex h-5 w-5 items-center justify-center rounded-full border text-[10px] font-extrabold"
+                  className={`player-badge-round p${c.id} flex h-5 w-5 items-center justify-center text-[10px] font-extrabold`}
                   style={{
-                    background: slot.metallicGradient,
-                    borderColor: slot.metallicRim,
                     color: slot.id === 4 ? '#422006' : slot.id === 3 ? '#052E16' : '#FFFFFF',
                   }}
                 >

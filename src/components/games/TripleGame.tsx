@@ -543,15 +543,16 @@ export const TripleGame: React.FC<ActiveGameProps> = ({
         onPointerCancel={() => endRoundPad(slotId)}
         aria-label={`${slot.label} aim and claim relic`}
         style={{
-          background: slot.metallicGradient,
-          borderColor: pressed ? '#FDE047' : slot.metallicRim,
-          boxShadow: pressed
-            ? `0 0 34px ${slot.hex}, inset 0 2px 6px rgba(255,255,255,0.65)`
-            : `0 6px 22px ${slot.glowRgba}, inset 0 1px 3px rgba(255,255,255,0.5)`,
+          ...(pressed
+            ? {
+                borderColor: '#FDE047',
+                boxShadow: `0 0 34px ${slot.hex}, inset 0 2px 6px rgba(255,255,255,0.65)`,
+              }
+            : {}),
           color: slotId === 4 ? '#422006' : slotId === 3 ? '#052E16' : '#FFFFFF',
           touchAction: 'none',
         }}
-        className={`${posClass} z-20 flex h-20 w-20 sm:h-24 sm:w-24 flex-col items-center justify-center rounded-full border-2 font-display font-extrabold transition-transform select-none cursor-pointer active:scale-95`}
+        className={`${posClass} corner-pad-round p${slotId} z-20 flex h-20 w-20 sm:h-24 sm:w-24 flex-col items-center justify-center font-display font-extrabold transition-transform select-none cursor-pointer active:scale-95`}
       >
         <div className="flex items-center gap-1 text-xs sm:text-sm">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -589,10 +590,8 @@ export const TripleGame: React.FC<ActiveGameProps> = ({
                 style={{ backgroundColor: `${p.color}28`, borderColor: `${p.color}99` }}
               >
                 <span
-                  className="flex h-5 w-5 items-center justify-center rounded-full border text-[10px] font-extrabold"
+                  className={`player-badge-round p${p.id} flex h-5 w-5 items-center justify-center text-[10px] font-extrabold`}
                   style={{
-                    background: p.metallicGradient,
-                    borderColor: p.metallicRim,
                     color: p.id === 4 ? '#422006' : p.id === 3 ? '#052E16' : '#FFFFFF',
                   }}
                 >

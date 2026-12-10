@@ -61,7 +61,7 @@ export const GameResultOverlay: React.FC<GameResultOverlayProps> = ({
       aria-labelledby="match-result-title"
       className="fixed inset-0 z-40 flex items-center justify-center bg-black/82 p-4 backdrop-blur-md"
     >
-      <div className="animate-screen-enter arcade-scroll max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-amber-400/40 bg-[#130C2A] p-5 sm:p-6 shadow-[0_24px_70px_rgba(8,4,18,0.95)]">
+      <div className="animate-screen-enter arcade-scroll max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-amber-400/40 bg-[#14141D] p-5 sm:p-6 shadow-[0_24px_70px_rgba(0,0,0,0.95)]">
         {/* Winner Header */}
         <div className="flex flex-col items-center text-center">
           <div className="flex h-13 w-13 items-center justify-center rounded-2xl border border-amber-300/50 bg-gradient-to-br from-amber-400/25 to-orange-500/20 shadow-[0_0_28px_rgba(250,204,21,0.3)]">
@@ -152,15 +152,13 @@ export const GameResultOverlay: React.FC<GameResultOverlayProps> = ({
                   className={`flex flex-col items-center rounded-lg border px-2 py-2 ${
                     idx === 0
                       ? 'border-amber-400/55 bg-amber-500/12'
-                      : 'border-white/10 bg-[#140E2E]/80'
+                      : 'border-white/10 bg-[#0D0D14]/90'
                   }`}
                 >
                   <span
-                    className="flex h-7 w-7 items-center justify-center rounded-full border font-display text-[11px] font-extrabold shadow-sm"
+                    className={`player-badge-round p${slot.id} flex h-7 w-7 items-center justify-center font-display text-[11px] font-extrabold`}
                     style={{
-                      background: slot.metallicGradient,
-                      borderColor: slot.metallicRim,
-                      color: slot.id === 4 || slot.id === 3 ? '#090514' : '#FFFFFF',
+                      color: slot.id === 4 ? '#422006' : slot.id === 3 ? '#052E16' : '#FFFFFF',
                     }}
                   >
                     {slot.label}
@@ -183,7 +181,7 @@ export const GameResultOverlay: React.FC<GameResultOverlayProps> = ({
               className={`flex items-center justify-between rounded-xl border px-4 py-2.5 transition-colors ${
                 entry.isWinner
                   ? 'border-amber-400/55 bg-amber-500/12'
-                  : 'border-white/10 bg-[#0D0820]'
+                  : 'border-white/10 bg-[#0D0D14]'
               }`}
             >
               <div className="flex items-center gap-3">
@@ -191,14 +189,9 @@ export const GameResultOverlay: React.FC<GameResultOverlayProps> = ({
                   #{idx + 1}
                 </span>
                 <span
-                  className="flex h-8 w-8 items-center justify-center rounded-full border font-display text-xs font-extrabold shadow-sm"
+                  className={`player-badge-round p${entry.slotId} flex h-8 w-8 items-center justify-center font-display text-xs font-extrabold`}
                   style={{
-                    background:
-                      PLAYER_SLOTS.find((s) => s.id === entry.slotId)?.metallicGradient ??
-                      entry.colorHex,
-                    borderColor:
-                      PLAYER_SLOTS.find((s) => s.id === entry.slotId)?.metallicRim ?? '#FFFFFF',
-                    color: entry.slotId === 4 || entry.slotId === 3 ? '#090514' : '#FFFFFF',
+                    color: entry.slotId === 4 ? '#422006' : entry.slotId === 3 ? '#052E16' : '#FFFFFF',
                   }}
                 >
                   {entry.isAi ? 'AI' : `P${entry.slotId}`}

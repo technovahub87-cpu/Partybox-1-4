@@ -38,10 +38,10 @@ export const MainScreen: React.FC<MainScreenProps> = ({
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
             aria-pressed={soundEnabled}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-sky-400/30 bg-[#171132]/90 px-4 py-2 text-sm font-semibold text-slate-100 shadow-[0_0_16px_rgba(45,140,255,0.12)] transition-all duration-150 hover:border-sky-400/70 hover:bg-[#1E1742] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#15151E]/95 px-4 py-2 text-sm font-semibold text-slate-100 shadow-[0_6px_18px_rgba(0,0,0,0.45)] transition-all duration-150 hover:border-amber-400/60 hover:bg-[#1E1E2A] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 whitespace-nowrap shrink-0 cursor-pointer"
           >
             {soundEnabled ? (
-              <Volume2 className="h-4 w-4 text-sky-400" aria-hidden="true" />
+              <Volume2 className="h-4 w-4 text-amber-300" aria-hidden="true" />
             ) : (
               <VolumeX className="h-4 w-4 text-slate-400" aria-hidden="true" />
             )}
@@ -51,7 +51,7 @@ export const MainScreen: React.FC<MainScreenProps> = ({
           <button
             type="button"
             onClick={onOpenStats}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-amber-400/35 bg-[#171132]/90 px-4 py-2 text-sm font-semibold text-amber-200 shadow-[0_0_16px_rgba(250,204,21,0.12)] transition-all duration-150 hover:border-amber-400/75 hover:bg-[#1E1742] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-amber-400/35 bg-[#15151E]/95 px-4 py-2 text-sm font-semibold text-amber-200 shadow-[0_6px_18px_rgba(0,0,0,0.45)] transition-all duration-150 hover:border-amber-400/75 hover:bg-[#1E1E2A] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Trophy className="h-4 w-4 text-amber-400" aria-hidden="true" />
             <span>Trophies</span>
@@ -73,15 +73,19 @@ export const MainScreen: React.FC<MainScreenProps> = ({
           glowing corner pads, and jump into {playableCount} playable party mini-games.
         </p>
 
-        {/* Player Color Identity Strip (unboxed text + color squares) */}
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-slate-200">
+        {/* Player Color Identity Strip (round jewel badges) */}
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-slate-200">
           {PLAYER_SLOTS.map((slot) => (
             <div key={slot.id} className="inline-flex items-center gap-2">
               <span
                 aria-hidden="true"
-                className="h-3.5 w-3.5 rounded-sm"
-                style={{ backgroundColor: slot.hex, boxShadow: `0 0 12px ${slot.glowRgba}` }}
-              />
+                className={`player-badge-round p${slot.id} inline-flex h-5 w-5 items-center justify-center text-[9px] font-extrabold`}
+                style={{
+                  color: slot.id === 4 ? '#422006' : slot.id === 3 ? '#052E16' : '#FFFFFF',
+                }}
+              >
+                {slot.id}
+              </span>
               <span>
                 {slot.label} {slot.colorName}
               </span>
@@ -94,7 +98,7 @@ export const MainScreen: React.FC<MainScreenProps> = ({
           <button
             type="button"
             onClick={onPlay}
-            className="group relative inline-flex min-h-[58px] w-full sm:w-72 items-center justify-center gap-3 rounded-2xl border border-sky-300/45 bg-gradient-to-r from-[#2D8CFF] via-[#38BDF8] to-[#6366F1] px-8 py-3.5 font-display text-2xl font-extrabold tracking-wide text-white shadow-[0_10px_40px_rgba(45,140,255,0.52)] transition-all duration-150 hover:scale-[1.03] hover:shadow-[0_14px_52px_rgba(56,189,248,0.7)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300 whitespace-nowrap shrink-0 cursor-pointer"
+            className="btn-play-metallic group relative inline-flex min-h-[58px] w-full sm:w-72 items-center justify-center gap-3 rounded-2xl px-8 py-3.5 font-display text-2xl tracking-wide hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Play className="h-6 w-6 fill-current transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
             <span>PLAY</span>

@@ -826,7 +826,7 @@ export const TankBattleGame: React.FC<ActiveGameProps> = ({
     return (
       <div
         key={slotId}
-        className={`${posClass} z-20 flex items-center gap-2 rounded-2xl border border-white/15 bg-[#090514]/80 p-2 backdrop-blur-md transition-opacity ${
+        className={`${posClass} z-20 flex items-center gap-2 rounded-2xl border border-white/15 bg-[#0D0D14]/86 p-2 backdrop-blur-md transition-opacity ${
           alive ? 'opacity-100' : 'opacity-30 grayscale pointer-events-none'
         }`}
         style={{ borderColor: `${slot.hex}88`, touchAction: 'none' }}
@@ -841,10 +841,8 @@ export const TankBattleGame: React.FC<ActiveGameProps> = ({
           style={{ borderColor: slot.metallicRim, touchAction: 'none' }}
         >
           <span
-            className="h-7 w-7 rounded-full border shadow-md transition-transform duration-75"
+            className={`corner-pad-round p${slotId} h-7 w-7 transition-transform duration-75`}
             style={{
-              background: slot.metallicGradient,
-              borderColor: slot.metallicRim,
               transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
             }}
           />
@@ -858,13 +856,10 @@ export const TankBattleGame: React.FC<ActiveGameProps> = ({
             fireReqRef.current[slotId] = true;
           }}
           style={{
-            background: slot.metallicGradient,
-            borderColor: slot.metallicRim,
-            boxShadow: `0 4px 16px ${slot.glowRgba}, inset 0 1px 2px rgba(255,255,255,0.5)`,
             color: slot.id === 4 ? '#422006' : slot.id === 3 ? '#052E16' : '#FFFFFF',
             touchAction: 'none',
           }}
-          className="flex h-14 w-14 flex-col items-center justify-center rounded-full border-2 font-display text-[10px] font-extrabold shadow-md active:scale-95 cursor-pointer"
+          className={`corner-pad-round p${slotId} flex h-14 w-14 flex-col items-center justify-center font-display text-[10px] font-extrabold active:scale-95 cursor-pointer`}
         >
           <Crosshair className="h-3.5 w-3.5" aria-hidden="true" />
           <span>FIRE</span>
@@ -874,7 +869,7 @@ export const TankBattleGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#080412]">
+    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#0B0B10]">
       <GameTopBar
         title="Tank Battle"
         subtitle="Bounce ricochet shells off barricades · 3 Armor HP each"

@@ -205,29 +205,23 @@ export const GameLobbyScreen: React.FC<GameLobbyScreenProps> = ({
                 {[PLAYER_SLOTS[0], PLAYER_SLOTS[2]].map((slot) => (
                   <span
                     key={slot.id}
-                    className="flex h-7 w-7 items-center justify-center rounded-full border font-display text-[11px] font-extrabold shadow-sm"
+                    className={`player-badge-round p${slot.id} flex h-7 w-7 items-center justify-center font-display text-[11px] font-extrabold`}
                     style={{
-                      background: slot.metallicGradient,
-                      borderColor: slot.metallicRim,
-                      boxShadow: `0 0 10px ${slot.glowRgba}`,
-                      color: slot.id === 3 ? '#090514' : '#FFFFFF',
+                      color: slot.id === 3 ? '#052E16' : '#FFFFFF',
                     }}
                   >
                     {slot.label}
                   </span>
                 ))}
-                <span className="px-0.5 font-display text-[10px] font-extrabold text-purple-300">
+                <span className="px-0.5 font-display text-[10px] font-extrabold text-sky-300">
                   vs
                 </span>
                 {[PLAYER_SLOTS[1], PLAYER_SLOTS[3]].map((slot) => (
                   <span
                     key={slot.id}
-                    className="flex h-7 w-7 items-center justify-center rounded-full border font-display text-[11px] font-extrabold shadow-sm"
+                    className={`player-badge-round p${slot.id} flex h-7 w-7 items-center justify-center font-display text-[11px] font-extrabold`}
                     style={{
-                      background: slot.metallicGradient,
-                      borderColor: slot.metallicRim,
-                      boxShadow: `0 0 10px ${slot.glowRgba}`,
-                      color: slot.id === 4 ? '#090514' : '#FFFFFF',
+                      color: slot.id === 4 ? '#422006' : '#FFFFFF',
                     }}
                   >
                     {slot.label}
@@ -240,12 +234,9 @@ export const GameLobbyScreen: React.FC<GameLobbyScreenProps> = ({
                   <span
                     key={slot.id}
                     title={`${slot.label} (${slot.colorName} · ${slot.touchZone})`}
-                    className="flex h-7 w-7 items-center justify-center rounded-full border font-display text-[11px] font-extrabold shadow-sm"
+                    className={`player-badge-round p${slot.id} flex h-7 w-7 items-center justify-center font-display text-[11px] font-extrabold`}
                     style={{
-                      background: slot.metallicGradient,
-                      borderColor: slot.metallicRim,
-                      boxShadow: `0 0 10px ${slot.glowRgba}`,
-                      color: slot.id === 4 || slot.id === 3 ? '#090514' : '#FFFFFF',
+                      color: slot.id === 4 ? '#422006' : slot.id === 3 ? '#052E16' : '#FFFFFF',
                     }}
                   >
                     {slot.label}
@@ -373,40 +364,9 @@ export const GameLobbyScreen: React.FC<GameLobbyScreenProps> = ({
           aria-label="Party games 2-column grid"
           className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 pb-20"
         >
-          {visibleGames.map((game, idx) => {
+          {visibleGames.map((game) => {
             const isHighlighted = rouletteActiveId === game.id;
             const isPlayable = game.status === 'playable';
-            const metalThemes = [
-              {
-                // Brushed Gold
-                btnBg: 'linear-gradient(145deg, #FEF08A 0%, #FACC15 45%, #B45309 100%)',
-                btnRim: '#FEF9C3',
-                btnText: '#2A1802',
-                btnGlow: 'rgba(250, 204, 21, 0.45)',
-              },
-              {
-                // Polished Chrome / Silver
-                btnBg: 'linear-gradient(145deg, #FFFFFF 0%, #CBD5E1 48%, #64748B 100%)',
-                btnRim: '#F8FAFC',
-                btnText: '#090D16',
-                btnGlow: 'rgba(226, 232, 240, 0.4)',
-              },
-              {
-                // Burnished Copper
-                btnBg: 'linear-gradient(145deg, #FED7AA 0%, #FB923C 45%, #9A3412 100%)',
-                btnRim: '#FFEDD5',
-                btnText: '#2D1003',
-                btnGlow: 'rgba(251, 146, 60, 0.44)',
-              },
-              {
-                // Rose-Gold Bevel
-                btnBg: 'linear-gradient(145deg, #FCE7F3 0%, #F472B6 48%, #9D174D 100%)',
-                btnRim: '#FDF2F8',
-                btnText: '#FFFFFF',
-                btnGlow: 'rgba(244, 114, 182, 0.44)',
-              },
-            ];
-            const metal = metalThemes[idx % metalThemes.length];
 
             return (
               <button
@@ -473,15 +433,7 @@ export const GameLobbyScreen: React.FC<GameLobbyScreenProps> = ({
 
                   <div className="flex items-center justify-between gap-2">
                     {isPlayable ? (
-                      <span
-                        style={{
-                          background: metal.btnBg,
-                          borderColor: metal.btnRim,
-                          color: metal.btnText,
-                          boxShadow: `0 4px 14px ${metal.btnGlow}, inset 0 1.5px 0 rgba(255,255,255,0.75), inset 0 -2px 0 rgba(0,0,0,0.35)`,
-                        }}
-                        className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-display text-[10px] sm:text-xs font-extrabold whitespace-nowrap shrink-0 transition-transform group-hover:scale-[1.04]"
-                      >
+                      <span className="btn-play-metallic inline-flex items-center gap-1 rounded-lg px-3 py-1 font-display text-[10px] sm:text-xs whitespace-nowrap shrink-0 group-hover:brightness-105">
                         <Play className="h-3 w-3 fill-current" aria-hidden="true" />
                         <span>PLAY NOW</span>
                       </span>

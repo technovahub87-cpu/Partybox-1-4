@@ -733,13 +733,10 @@ export const CarRacingGame: React.FC<ActiveGameProps> = ({
           onPointerCancel={() => setTouchBtn(slotId, 'boost', false)}
           onPointerLeave={() => setTouchBtn(slotId, 'boost', false)}
           style={{
-            background: slot.metallicGradient,
-            borderColor: slot.metallicRim,
-            boxShadow: `0 4px 14px ${slot.glowRgba}, inset 0 1px 2px rgba(255,255,255,0.5)`,
             color: slot.id === 4 ? '#422006' : slot.id === 3 ? '#052E16' : '#FFFFFF',
             touchAction: 'none',
           }}
-          className="flex h-13 w-13 flex-col items-center justify-center rounded-full border-2 font-display text-[10px] font-extrabold active:scale-95 cursor-pointer"
+          className={`corner-pad-round p${slotId} flex h-13 w-13 flex-col items-center justify-center font-display text-[10px] font-extrabold active:scale-95 cursor-pointer`}
         >
           <Flame className="h-3.5 w-3.5" aria-hidden="true" />
           <span>L{hud?.lap ?? 1}/{TOTAL_LAPS}</span>
@@ -766,7 +763,7 @@ export const CarRacingGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#080412]">
+    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#0B0B10]">
       <GameTopBar
         title="Car Racing"
         subtitle="Steer Left/Right · Hit Neon Boost Pads · First to 3 Laps wins"
@@ -787,10 +784,8 @@ export const CarRacingGame: React.FC<ActiveGameProps> = ({
                   style={{ backgroundColor: `${h.color}28`, borderColor: `${h.color}99` }}
                 >
                   <span
-                    className="flex h-5 w-5 items-center justify-center rounded-full border text-[10px] font-extrabold"
+                    className={`player-badge-round p${h.id} flex h-5 w-5 items-center justify-center text-[10px] font-extrabold`}
                     style={{
-                      background: slot.metallicGradient,
-                      borderColor: slot.metallicRim,
                       color: slot.id === 4 ? '#422006' : slot.id === 3 ? '#052E16' : '#FFFFFF',
                     }}
                   >

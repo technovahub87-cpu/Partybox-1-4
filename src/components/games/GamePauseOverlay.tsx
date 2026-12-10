@@ -21,11 +21,11 @@ export const GamePauseOverlay: React.FC<GamePauseOverlayProps> = ({
       aria-labelledby="pause-modal-title"
       className="fixed inset-0 z-40 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
     >
-      <div className="animate-screen-enter w-full max-w-sm rounded-2xl border border-sky-400/40 bg-[#130C2A] p-6 text-center shadow-[0_24px_70px_rgba(8,4,18,0.95)]">
+      <div className="animate-screen-enter w-full max-w-sm rounded-2xl border border-amber-400/35 bg-[#14141D] p-6 text-center shadow-[0_24px_70px_rgba(0,0,0,0.95)]">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-400/40 bg-amber-500/15">
           <Pause className="h-6 w-6 text-amber-300" aria-hidden="true" />
         </div>
-        <div className="mt-3 text-xs font-bold uppercase tracking-wider text-sky-300">
+        <div className="mt-3 text-xs font-bold uppercase tracking-wider text-amber-300">
           {gameTitle}
         </div>
         <h2
@@ -42,7 +42,7 @@ export const GamePauseOverlay: React.FC<GamePauseOverlayProps> = ({
           <button
             type="button"
             onClick={onResume}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#22C55E] to-[#10B981] px-4 py-2.5 font-display text-sm font-extrabold text-slate-950 shadow-[0_6px_22px_rgba(34,197,94,0.38)] transition-transform hover:brightness-105 active:scale-[0.98] cursor-pointer"
+            className="btn-play-metallic inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-display text-sm cursor-pointer"
           >
             <Play className="h-4 w-4 fill-current" aria-hidden="true" />
             <span>Resume Match</span>
@@ -51,9 +51,9 @@ export const GamePauseOverlay: React.FC<GamePauseOverlayProps> = ({
           <button
             type="button"
             onClick={onRestart}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-sky-400/35 bg-[#1A133B] px-4 py-2 text-sm font-bold text-white transition-colors hover:border-sky-400 cursor-pointer"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#181822] px-4 py-2 text-sm font-bold text-white transition-colors hover:border-amber-400/55 cursor-pointer"
           >
-            <RotateCcw className="h-4 w-4 text-sky-300" aria-hidden="true" />
+            <RotateCcw className="h-4 w-4 text-amber-300" aria-hidden="true" />
             <span>Restart Match</span>
           </button>
 

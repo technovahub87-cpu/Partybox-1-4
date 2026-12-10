@@ -89,11 +89,11 @@ export const CornerControlsDeck: React.FC<CornerControlsDeckProps> = ({
               ? `${slot.hex}55`
               : 'rgba(255,255,255,0.1)',
           background: isPlayerActive
-            ? `linear-gradient(145deg, ${slot.hex}18 0%, #110B29 70%)`
-            : '#0C081C',
+            ? `linear-gradient(145deg, ${slot.hex}18 0%, #14141D 70%)`
+            : '#0D0D14',
           boxShadow: isPressed
             ? `0 0 28px ${slot.glowRgba}, inset 0 0 20px ${slot.glowRgba}`
-            : '0 6px 20px rgba(8,4,18,0.55)',
+            : '0 6px 20px rgba(0, 0, 0, 0.55)',
         }}
       >
         <div className="min-w-0 flex-1">
@@ -137,19 +137,17 @@ export const CornerControlsDeck: React.FC<CornerControlsDeckProps> = ({
           onPointerCancel={() => releaseCorner(slot.id)}
           aria-label={`${slot.label} ${slot.colorName} ${slot.touchZone} round touch button`}
           style={{
-            background: isAiOpponent
-              ? 'radial-gradient(circle at 30% 26%, #E0F2FE 0%, #2D8CFF 45%, #1E3A8A 95%)'
-              : slot.metallicGradient,
-            borderColor: isPressed ? '#FFFFFF' : isPlayerActive ? slot.metallicRim : `${slot.metallicRim}66`,
-            boxShadow: isPressed
-              ? `0 0 34px ${slot.hex}, inset 0 0 16px rgba(255,255,255,0.75)`
-              : isPlayerActive
-                ? `0 0 22px ${slot.glowRgba}, inset 0 2px 6px rgba(255,255,255,0.45)`
-                : `0 0 10px rgba(8,4,18,0.5), inset 0 1px 4px rgba(255,255,255,0.22)`,
-            color: slot.id === 4 || slot.id === 3 ? '#090514' : '#FFFFFF',
+            ...(isAiOpponent ? { background: 'var(--p2-grad)' } : {}),
+            ...(isPressed
+              ? {
+                  borderColor: '#FFFFFF',
+                  boxShadow: `0 0 34px ${slot.hex}, inset 0 2px 6px rgba(255,255,255,0.75)`,
+                }
+              : {}),
+            color: slot.id === 4 ? '#422006' : slot.id === 3 ? '#052E16' : '#FFFFFF',
             touchAction: 'none',
           }}
-          className={`flex shrink-0 flex-col items-center justify-center rounded-full border-2 font-display font-extrabold transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 ${
+          className={`corner-pad-round p${slot.id} flex shrink-0 flex-col items-center justify-center font-display font-extrabold transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${
             fullscreen ? 'h-24 w-24 sm:h-28 sm:w-28 text-base' : 'h-16 w-16 sm:h-20 sm:w-20 text-xs sm:text-sm'
           } ${isPlayerActive ? 'cursor-pointer active:scale-90 opacity-100' : 'cursor-default opacity-55'}`}
         >
@@ -200,7 +198,7 @@ export const CornerControlsDeck: React.FC<CornerControlsDeckProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label="4-Corner Multi-Touch and Keyboard Test Arena"
-        className="fixed inset-0 z-50 flex flex-col justify-between bg-[#080412]/95 p-3 sm:p-6 backdrop-blur-md"
+        className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0B0B10]/96 p-3 sm:p-6 backdrop-blur-md"
       >
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3">
           <div>
@@ -216,7 +214,7 @@ export const CornerControlsDeck: React.FC<CornerControlsDeckProps> = ({
               type="button"
               onClick={onCloseFullscreen}
               aria-label="Close corner test arena"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#171132] px-4 py-2 text-sm font-semibold text-white hover:border-sky-400 cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#181822] px-4 py-2 text-sm font-semibold text-white hover:border-amber-400 cursor-pointer"
             >
               <X className="h-4 w-4" aria-hidden="true" />
               <span>Close</span>

@@ -889,15 +889,16 @@ export const SpinnerWarGame: React.FC<ActiveGameProps> = ({
         onPointerUp={() => endCornerTouch(slotId)}
         onPointerCancel={() => endCornerTouch(slotId)}
         style={{
-          background: slot.metallicGradient,
-          borderColor: pressed ? '#FACC15' : slot.metallicRim,
-          boxShadow: pressed
-            ? `0 0 34px ${slot.hex}, inset 0 2px 6px rgba(255,255,255,0.65)`
-            : `0 6px 22px ${slot.glowRgba}, inset 0 1px 3px rgba(255,255,255,0.5)`,
+          ...(pressed
+            ? {
+                borderColor: '#FACC15',
+                boxShadow: `0 0 34px ${slot.hex}, inset 0 2px 6px rgba(255,255,255,0.65)`,
+              }
+            : {}),
           color: slotId === 4 ? '#422006' : slotId === 3 ? '#052E16' : '#FFFFFF',
           touchAction: 'none',
         }}
-        className={`${positionClass} z-20 flex h-20 w-20 sm:h-24 sm:w-24 flex-col items-center justify-center rounded-full border-2 font-display font-extrabold transition-transform select-none cursor-pointer ${
+        className={`${positionClass} corner-pad-round p${slotId} z-20 flex h-20 w-20 sm:h-24 sm:w-24 flex-col items-center justify-center font-display font-extrabold transition-transform select-none cursor-pointer ${
           !status.alive ? 'opacity-30 grayscale' : 'active:scale-95'
         }`}
       >
@@ -914,7 +915,7 @@ export const SpinnerWarGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#080412]">
+    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#0B0B10]">
       <GameTopBar
         title="Spinner War"
         subtitle="Grab Turbo ⚡ & Giant ★ Cores · Knock rivals out of the bowl"
@@ -931,12 +932,10 @@ export const SpinnerWarGame: React.FC<ActiveGameProps> = ({
               return (
                 <span
                   key={item.id}
-                  className={`flex h-7 w-7 items-center justify-center rounded-full border-2 font-display text-[11px] font-extrabold transition-opacity ${
+                  className={`player-badge-round p${item.id} flex h-7 w-7 items-center justify-center font-display text-[11px] font-extrabold transition-opacity ${
                     item.alive ? 'opacity-100' : 'opacity-25 line-through'
                   }`}
                   style={{
-                    background: slot.metallicGradient,
-                    borderColor: slot.metallicRim,
                     color: slot.id === 4 ? '#422006' : slot.id === 3 ? '#052E16' : '#FFFFFF',
                   }}
                 >

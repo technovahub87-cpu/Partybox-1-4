@@ -25,13 +25,13 @@ export const GameTopBar: React.FC<GameTopBarProps> = ({
   centerHud,
 }) => {
   return (
-    <header className="relative z-20 flex w-full items-center justify-between gap-2 border-b border-white/10 bg-[#0A0618]/90 px-3 py-1.5 sm:px-5 backdrop-blur-md">
+    <header className="relative z-20 flex w-full items-center justify-between gap-2 border-b border-white/12 bg-[#0D0D14]/94 px-3 py-1.5 sm:px-5 backdrop-blur-md">
       <div className="flex items-center gap-2.5 min-w-0">
         <button
           type="button"
           onClick={onExit}
           aria-label="Back to game lobby"
-          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-white/15 bg-[#171132] px-3 py-1 text-xs sm:text-sm font-semibold text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-white/15 bg-[#181822] px-3 py-1 text-xs sm:text-sm font-semibold text-slate-200 transition-colors hover:border-amber-400/55 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span className="hidden sm:inline">Lobby</span>
@@ -55,7 +55,7 @@ export const GameTopBar: React.FC<GameTopBarProps> = ({
             type="button"
             onClick={onTogglePause}
             aria-label={isPaused ? 'Resume match' : 'Pause match'}
-            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-amber-400/35 bg-[#171132] px-2.5 py-1.5 text-amber-200 transition-colors hover:border-amber-400 hover:text-white cursor-pointer"
+            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-amber-400/35 bg-[#181822] px-2.5 py-1.5 text-amber-200 transition-colors hover:border-amber-400 hover:text-white cursor-pointer"
           >
             {isPaused ? (
               <Play className="h-4 w-4 fill-current" aria-hidden="true" />
@@ -69,7 +69,7 @@ export const GameTopBar: React.FC<GameTopBarProps> = ({
           type="button"
           onClick={onRestart}
           aria-label="Restart match"
-          className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-white/15 bg-[#171132] px-2.5 py-1.5 text-slate-200 transition-colors hover:border-sky-400/50 hover:text-white cursor-pointer"
+          className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-white/15 bg-[#181822] px-2.5 py-1.5 text-slate-200 transition-colors hover:border-amber-400/55 hover:text-white cursor-pointer"
         >
           <RotateCcw className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -78,10 +78,10 @@ export const GameTopBar: React.FC<GameTopBarProps> = ({
           type="button"
           onClick={onToggleSound}
           aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
-          className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-sky-400/25 bg-[#171132] px-2.5 py-1.5 text-slate-100 transition-colors hover:border-sky-400/60 cursor-pointer"
+          className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-amber-400/25 bg-[#181822] px-2.5 py-1.5 text-slate-100 transition-colors hover:border-amber-400/60 cursor-pointer"
         >
           {soundEnabled ? (
-            <Volume2 className="h-4 w-4 text-sky-400" aria-hidden="true" />
+            <Volume2 className="h-4 w-4 text-amber-300" aria-hidden="true" />
           ) : (
             <VolumeX className="h-4 w-4 text-slate-400" aria-hidden="true" />
           )}
