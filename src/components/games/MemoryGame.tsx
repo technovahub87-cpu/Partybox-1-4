@@ -486,7 +486,7 @@ export const MemoryGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#120724]">
+    <div className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent">
       <GameTopBar
         title="Memory"
         subtitle="Tap any crystal tile directly or use corner pad + keys to flip matching gem pairs"
@@ -503,10 +503,10 @@ export const MemoryGame: React.FC<ActiveGameProps> = ({
               return (
                 <span
                   key={p.id}
-                  className={`flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white transition-transform ${
-                    idx === turnIndex ? 'ring-2 ring-amber-300 scale-105' : 'opacity-80'
+                  className={`flex items-center gap-1.5 rounded-full border bg-[#141824] px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white shadow-xs transition-transform ${
+                    idx === turnIndex ? 'ring-2 ring-amber-400 scale-105' : 'opacity-85'
                   }`}
-                  style={{ backgroundColor: `${p.color}28`, borderColor: `${p.color}99` }}
+                  style={{ borderColor: p.color }}
                 >
                   <span
                     className={`player-badge-round p${p.id} flex h-5 w-5 items-center justify-center text-[10px] font-extrabold`}
@@ -524,126 +524,128 @@ export const MemoryGame: React.FC<ActiveGameProps> = ({
         }
       />
 
-      {/* Royal Velvet Tabletop Stage */}
-      <div
-        className="relative flex flex-1 flex-col items-center justify-center overflow-hidden p-2 sm:p-4"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 42%, #2B134F 0%, #17092E 62%, #0A0416 100%)',
-        }}
-      >
-        {/* Turn Status Banner */}
-        <div className="mb-2 flex items-center gap-2 text-center">
-          <span
-            className="h-3 w-3 rounded-full"
-            style={{
-              backgroundColor: activePlayer.color,
-              boxShadow: `0 0 12px ${activePlayer.color}`,
-            }}
-          />
-          <span className="font-display text-sm sm:text-base font-extrabold text-white">
-            {matchBanner || `${activePlayer.name}'s Turn`}
-          </span>
-          {activePlayer.streak >= 1 && !matchBanner && (
-            <span className="text-xs font-bold text-amber-300">
-              · Streak ×{activePlayer.streak + 1}
-            </span>
-          )}
-        </div>
-
-        {/* 4x4 Tactile 3D-Flipping Crystal Board */}
+      {/* Framed Royal Velvet Tabletop Stage on Warm Pearl Backdrop */}
+      <div className="relative flex flex-1 items-center justify-center overflow-hidden p-1.5 sm:p-3">
         <div
-          className="grid w-full max-w-[470px] sm:max-w-[540px] lg:max-w-[580px] grid-cols-4 gap-2 sm:gap-3 rounded-3xl border-2 border-amber-400/35 bg-[#120725]/85 p-2.5 sm:p-3.5 shadow-[0_24px_64px_rgba(6,2,16,0.9)]"
-          style={{ perspective: '1000px' }}
+          className="relative flex h-full w-full max-w-5xl flex-col items-center justify-center rounded-3xl border-[5px] border-[#4C2A85] p-2 sm:p-4 shadow-[0_20px_54px_rgba(20,24,36,0.22)]"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 42%, #2B134F 0%, #17092E 62%, #0A0416 100%)',
+          }}
         >
-          {cards.map((card, idx) => {
-            const sym = GEM_SYMBOLS.find((s) => s.key === card.symbolKey)!;
-            const isMatched = card.matchedBySlot !== null;
-            const isFlipped = isMatched || flippedIndices.includes(idx);
-            const matchedSlot = isMatched
-              ? PLAYER_SLOTS.find((s) => s.id === card.matchedBySlot)
-              : null;
-            const isCursor = !activePlayer.isAi && cursors[activePlayer.id] === idx && !isMatched;
-            const IconComp = sym.Icon;
+          {/* Turn Status Banner */}
+          <div className="mb-2 flex items-center gap-2 text-center">
+            <span
+              className="h-3 w-3 rounded-full"
+              style={{
+                backgroundColor: activePlayer.color,
+                boxShadow: `0 0 12px ${activePlayer.color}`,
+              }}
+            />
+            <span className="font-display text-sm sm:text-base font-extrabold text-white">
+              {matchBanner || `${activePlayer.name}'s Turn`}
+            </span>
+            {activePlayer.streak >= 1 && !matchBanner && (
+              <span className="text-xs font-bold text-amber-300">
+                · Streak ×{activePlayer.streak + 1}
+              </span>
+            )}
+          </div>
 
-            return (
-              <button
-                key={card.uid}
-                type="button"
-                onClick={() => flipCardAtIndex(idx)}
-                disabled={isMatched}
-                aria-label={isFlipped ? sym.label : `Face-down crystal tile ${idx + 1}`}
-                style={{
-                  transformStyle: 'preserve-3d',
-                  transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
-                  boxShadow: isCursor
-                    ? `0 0 0 3px ${activePlayer.color}, 0 0 22px ${activePlayer.glow}`
-                    : isMatched && matchedSlot
-                      ? `0 0 20px ${matchedSlot.glowRgba}`
-                      : '0 8px 18px rgba(4, 2, 12, 0.7)',
-                }}
-                className="relative aspect-square w-full rounded-2xl transition-transform duration-300 ease-out cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-amber-300"
-              >
-                {/* Crystal Filigree Back Face */}
-                <div
+          {/* 4x4 Tactile 3D-Flipping Crystal Board */}
+          <div
+            className="grid w-full max-w-[440px] sm:max-w-[500px] lg:max-w-[540px] grid-cols-4 gap-2 sm:gap-3 rounded-3xl border-2 border-amber-400/35 bg-[#120725]/85 p-2.5 sm:p-3.5 shadow-[0_24px_64px_rgba(6,2,16,0.9)]"
+            style={{ perspective: '1000px' }}
+          >
+            {cards.map((card, idx) => {
+              const sym = GEM_SYMBOLS.find((s) => s.key === card.symbolKey)!;
+              const isMatched = card.matchedBySlot !== null;
+              const isFlipped = isMatched || flippedIndices.includes(idx);
+              const matchedSlot = isMatched
+                ? PLAYER_SLOTS.find((s) => s.id === card.matchedBySlot)
+                : null;
+              const isCursor = !activePlayer.isAi && cursors[activePlayer.id] === idx && !isMatched;
+              const IconComp = sym.Icon;
+
+              return (
+                <button
+                  key={card.uid}
+                  type="button"
+                  onClick={() => flipCardAtIndex(idx)}
+                  disabled={isMatched}
+                  aria-label={isFlipped ? sym.label : `Face-down crystal tile ${idx + 1}`}
                   style={{
-                    backfaceVisibility: 'hidden',
-                    background:
-                      'linear-gradient(145deg, #2D1B69 0%, #190D3D 55%, #11082A 100%)',
+                    transformStyle: 'preserve-3d',
+                    transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+                    boxShadow: isCursor
+                      ? `0 0 0 3px ${activePlayer.color}, 0 0 22px ${activePlayer.glow}`
+                      : isMatched && matchedSlot
+                        ? `0 0 20px ${matchedSlot.glowRgba}`
+                        : '0 8px 18px rgba(4, 2, 12, 0.7)',
                   }}
-                  className="absolute inset-0 flex items-center justify-center rounded-2xl border-2 border-amber-300/40 overflow-hidden"
+                  className="relative aspect-square w-full rounded-2xl transition-transform duration-300 ease-out cursor-pointer disabled:cursor-default focus-visible:outline-2 focus-visible:outline-amber-300"
                 >
+                  {/* Crystal Filigree Back Face */}
                   <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-black/35"
-                  />
-                  <div className="flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-amber-300/45 bg-[#20124D]/90 rotate-45">
-                    <Sparkles
-                      className="h-4 w-4 sm:h-5 sm:w-5 text-amber-300 -rotate-45"
+                    style={{
+                      backfaceVisibility: 'hidden',
+                      background:
+                        'linear-gradient(145deg, #2D1B69 0%, #190D3D 55%, #11082A 100%)',
+                    }}
+                    className="absolute inset-0 flex items-center justify-center rounded-2xl border-2 border-amber-300/40 overflow-hidden"
+                  >
+                    <div
                       aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-black/35"
                     />
+                    <div className="flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-amber-300/45 bg-[#20124D]/90 rotate-45">
+                      <Sparkles
+                        className="h-4 w-4 sm:h-5 sm:w-5 text-amber-300 -rotate-45"
+                        aria-hidden="true"
+                      />
+                    </div>
                   </div>
-                </div>
 
-                {/* Luminous Jewel Front Face */}
-                <div
-                  style={{
-                    backfaceVisibility: 'hidden',
-                    transform: 'rotateY(180deg)',
-                    background: `radial-gradient(circle at 35% 30%, ${sym.primaryHex}33 0%, ${sym.bgHex} 80%)`,
-                    borderColor: matchedSlot ? matchedSlot.hex : sym.primaryHex,
-                  }}
-                  className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border-2 overflow-hidden"
-                >
+                  {/* Luminous Jewel Front Face */}
                   <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/18 via-transparent to-black/30"
-                  />
-                  <IconComp
-                    className="relative h-8 w-8 sm:h-10 sm:w-10 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]"
-                    style={{ color: sym.primaryHex }}
-                  />
-                  {matchedSlot && (
-                    <span
-                      className="absolute top-1.5 right-1.5 flex h-5 w-5 items-center justify-center rounded-full border font-display text-[10px] font-extrabold shadow"
-                      style={{
-                        background: matchedSlot.metallicGradient,
-                        borderColor: matchedSlot.metallicRim,
-                        color:
-                          matchedSlot.id === 4
-                            ? '#422006'
-                            : matchedSlot.id === 3
-                              ? '#052E16'
-                              : '#FFFFFF',
-                      }}
-                    >
-                      P{matchedSlot.id}
-                    </span>
-                  )}
-                </div>
-              </button>
-            );
-          })}
+                    style={{
+                      backfaceVisibility: 'hidden',
+                      transform: 'rotateY(180deg)',
+                      background: `radial-gradient(circle at 35% 30%, ${sym.primaryHex}33 0%, ${sym.bgHex} 80%)`,
+                      borderColor: matchedSlot ? matchedSlot.hex : sym.primaryHex,
+                    }}
+                    className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border-2 overflow-hidden"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/18 via-transparent to-black/30"
+                    />
+                    <IconComp
+                      className="relative h-8 w-8 sm:h-10 sm:w-10 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]"
+                      style={{ color: sym.primaryHex }}
+                    />
+                    {matchedSlot && (
+                      <span
+                        className="absolute top-1.5 right-1.5 flex h-5 w-5 items-center justify-center rounded-full border font-display text-[10px] font-extrabold shadow"
+                        style={{
+                          background: matchedSlot.metallicGradient,
+                          borderColor: matchedSlot.metallicRim,
+                          color:
+                            matchedSlot.id === 4
+                              ? '#422006'
+                              : matchedSlot.id === 3
+                                ? '#052E16'
+                                : '#FFFFFF',
+                        }}
+                      >
+                        P{matchedSlot.id}
+                      </span>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {playerCount === 1 ? (

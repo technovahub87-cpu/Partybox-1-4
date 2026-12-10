@@ -25,6 +25,10 @@ import { GuessPersonGame } from './components/games/GuessPersonGame';
 import { GuessAnimalGame } from './components/games/GuessAnimalGame';
 import { GolfGame } from './components/games/GolfGame';
 import { ThrowGame } from './components/games/ThrowGame';
+import { OopsGame } from './components/games/OopsGame';
+import { FindMatchGame } from './components/games/FindMatchGame';
+import { CrashItGame } from './components/games/CrashItGame';
+import { PizzaMemoryGame } from './components/games/PizzaMemoryGame';
 import { GameModeProvider, PartyRunState } from './components/games/modeContext';
 import { MatchResult } from './components/games/types';
 import {
@@ -347,17 +351,32 @@ export function App() {
         return <GolfGame key={`gf-${keySuffix}`} {...sharedProps} />;
       case 'throw':
         return <ThrowGame key={`th-${keySuffix}`} {...sharedProps} />;
+      case 'oops':
+        return <OopsGame key={`op-${keySuffix}`} {...sharedProps} />;
+      case 'find-match':
+        return <FindMatchGame key={`fm-${keySuffix}`} {...sharedProps} />;
+      case 'crash-it':
+        return <CrashItGame key={`ci-${keySuffix}`} {...sharedProps} />;
+      case 'pizza-memory':
+        return <PizzaMemoryGame key={`pm-${keySuffix}`} {...sharedProps} />;
       default:
         return null;
     }
   };
 
+  const isLightTheme = screen === 'LOBBY' || screen === 'PLAYING';
+
   return (
     <GameModeProvider value={modeContextValue}>
-      <div className="relative min-h-[100dvh] w-full overflow-x-hidden bg-[#0B0B10] text-slate-100">
-        {screen !== 'PLAYING' && (
-          <ArcadeBackground intense={screen === 'SPLASH' || screen === 'MAIN'} />
-        )}
+      <div
+        className={`relative min-h-[100dvh] w-full overflow-x-hidden transition-colors duration-300 ${
+          isLightTheme ? 'bg-[#F4F1EA] text-[#141824]' : 'bg-[#0B0B10] text-slate-100'
+        }`}
+      >
+        <ArcadeBackground
+          intense={screen === 'SPLASH' || screen === 'MAIN'}
+          variant={isLightTheme ? 'light' : 'dark'}
+        />
 
         {screen === 'SPLASH' && <SplashScreen onComplete={handleSplashComplete} />}
 

@@ -729,7 +729,7 @@ export const ReflexRaceGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#060916]">
+    <div className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent">
       <GameTopBar
         title="Reflex Race"
         subtitle="Wait for GREEN light, then mash or hold to surge across the finish line!"
@@ -741,15 +741,15 @@ export const ReflexRaceGame: React.FC<ActiveGameProps> = ({
         onExit={onExitLobby}
         centerHud={
           <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-            <span className="rounded-full border border-sky-400/45 bg-sky-500/15 px-2.5 py-0.5 font-mono text-xs font-extrabold tabular-nums text-sky-200 inline-flex items-center gap-1">
-              <Timer className="h-3 w-3" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-sky-500/45 bg-[#141824] px-2.5 py-0.5 font-mono text-xs font-extrabold tabular-nums text-sky-200 shadow-xs">
+              <Timer className="h-3 w-3 text-sky-400" />
               Heat {heatNumber}/{TOTAL_HEATS}
             </span>
             {hudRacers.map((r) => (
               <div
                 key={r.id}
-                className="flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white"
-                style={{ backgroundColor: `${r.color}28`, borderColor: `${r.color}99` }}
+                className="flex items-center gap-1.5 rounded-full border bg-[#141824] px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white shadow-xs"
+                style={{ borderColor: r.color }}
               >
                 <span
                   className={`player-badge-round p${r.id} flex h-5 w-5 items-center justify-center text-[10px] font-extrabold`}

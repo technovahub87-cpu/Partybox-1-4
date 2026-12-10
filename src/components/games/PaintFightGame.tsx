@@ -681,7 +681,7 @@ export const PaintFightGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#0B0B10]">
+    <div className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent">
       <GameTopBar
         title="Paint Fight"
         subtitle="Drag pad or steer keys · Tap Splash for paint burst"
@@ -694,7 +694,7 @@ export const PaintFightGame: React.FC<ActiveGameProps> = ({
         centerHud={
           <div className="flex items-center gap-3">
             <span
-              className={`font-mono text-base sm:text-xl font-extrabold tabular-nums ${
+              className={`rounded-full bg-[#141824] px-3 py-0.5 font-mono text-sm sm:text-base font-extrabold tabular-nums shadow-xs ${
                 timeLeft <= 5 ? 'text-rose-400 animate-pulse' : 'text-amber-300'
               }`}
             >
@@ -705,7 +705,7 @@ export const PaintFightGame: React.FC<ActiveGameProps> = ({
       />
 
       <div className="mx-auto flex w-full max-w-5xl items-center gap-3 px-3 py-1.5">
-        <div className="flex h-3 flex-1 overflow-hidden rounded-full border border-white/15 bg-[#15151E]">
+        <div className="flex h-3.5 flex-1 overflow-hidden rounded-full border border-stone-900/15 bg-stone-200 shadow-inner">
           {coverage.map((c) => (
             <div
               key={c.id}
@@ -721,7 +721,7 @@ export const PaintFightGame: React.FC<ActiveGameProps> = ({
           {coverage.map((c) => {
             const slot = PLAYER_SLOTS.find((s) => s.id === c.id)!;
             return (
-              <span key={c.id} className="inline-flex items-center gap-1 font-bold text-white">
+              <span key={c.id} className="inline-flex items-center gap-1 font-extrabold text-[#141824]">
                 <span
                   className={`player-badge-round p${c.id} flex h-5 w-5 items-center justify-center text-[10px] font-extrabold`}
                   style={{

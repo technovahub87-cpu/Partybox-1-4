@@ -666,7 +666,7 @@ export const TugOfWarGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#0B0B10]">
+    <div className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent">
       <GameTopBar
         title="Tug of War"
         subtitle={
@@ -689,7 +689,7 @@ export const TugOfWarGame: React.FC<ActiveGameProps> = ({
               <span>POWER SURGE x2!</span>
             </span>
           ) : (
-            <span className="text-xs font-semibold text-slate-300">
+            <span className="rounded-full border border-stone-900/12 bg-white px-3 py-0.5 text-xs font-extrabold text-[#141824] shadow-xs">
               {playerCount >= 3 ? 'Left vs Right Squad' : '1v1 Rope Clash'}
             </span>
           )

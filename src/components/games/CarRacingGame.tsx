@@ -763,7 +763,7 @@ export const CarRacingGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#0B0B10]">
+    <div className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent">
       <GameTopBar
         title="Car Racing"
         subtitle="Steer Left/Right · Hit Neon Boost Pads · First to 3 Laps wins"
@@ -780,8 +780,8 @@ export const CarRacingGame: React.FC<ActiveGameProps> = ({
               return (
                 <span
                   key={h.id}
-                  className="flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white"
-                  style={{ backgroundColor: `${h.color}28`, borderColor: `${h.color}99` }}
+                  className="flex items-center gap-1.5 rounded-full border bg-[#141824] px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white shadow-xs"
+                  style={{ borderColor: h.color }}
                 >
                   <span
                     className={`player-badge-round p${h.id} flex h-5 w-5 items-center justify-center text-[10px] font-extrabold`}

@@ -810,7 +810,7 @@ export const ThrowGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#140905]">
+    <div className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent">
       <GameTopBar
         title="Throw"
         subtitle="Hold & release to hurl spinning discs at moving bullseyes · Dodge red decoys!"
@@ -822,15 +822,15 @@ export const ThrowGame: React.FC<ActiveGameProps> = ({
         onExit={onExitLobby}
         centerHud={
           <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-            <span className="rounded-full border border-orange-400/45 bg-orange-500/15 px-2.5 py-0.5 font-mono text-xs font-extrabold tabular-nums text-orange-200 inline-flex items-center gap-1">
-              <Timer className="h-3 w-3" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-orange-500/45 bg-[#141824] px-2.5 py-0.5 font-mono text-xs font-extrabold tabular-nums text-orange-200 shadow-xs">
+              <Timer className="h-3 w-3 text-orange-400" />
               {timeLeft}s
             </span>
             {hudPlayers.map((p) => (
               <div
                 key={p.id}
-                className="flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white"
-                style={{ backgroundColor: `${p.color}28`, borderColor: `${p.color}99` }}
+                className="flex items-center gap-1.5 rounded-full border bg-[#141824] px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white shadow-xs"
+                style={{ borderColor: p.color }}
               >
                 <span
                   className={`player-badge-round p${p.id} flex h-5 w-5 items-center justify-center text-[10px] font-extrabold`}
@@ -841,7 +841,7 @@ export const ThrowGame: React.FC<ActiveGameProps> = ({
                   {p.isAi ? 'AI' : `P${p.id}`}
                 </span>
                 <span>{p.score}</span>
-                <Flame className="h-3 w-3 text-amber-300 opacity-75" />
+                <Flame className="h-3 w-3 text-amber-300 opacity-85" />
               </div>
             ))}
           </div>

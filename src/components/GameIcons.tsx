@@ -543,58 +543,84 @@ export const GameIcon: React.FC<GameIconProps> = ({
     case 'oops':
       return (
         <svg viewBox="0 0 320 180" fill="none" className={className} aria-hidden="true">
-          <rect width="320" height="180" fill="#2A0912" />
-          <polygon points="70,56 126,38 152,72 96,90" fill="#FF3B5C" stroke="#FFFFFF" strokeWidth="2.5" />
-          <polygon points="170,38 232,54 208,90 148,74" fill="#334155" stroke="#FB7185" strokeWidth="2.5" strokeDasharray="6 4" />
-          <polygon points="94,94 156,82 178,122 116,136" fill="#22C55E" stroke="#FFFFFF" strokeWidth="2.5" />
-          <polygon points="184,84 246,96 226,140 166,126" fill="#FACC15" stroke="#FFFFFF" strokeWidth="2.5" />
-          <circle cx="192" cy="64" r="14" fill="#EF4444" stroke="#FFFFFF" strokeWidth="2" />
-          <text x="192" y="70" textAnchor="middle" fill="#FFFFFF" fontSize="18" fontWeight="900">!</text>
+          <defs>
+            <linearGradient id="gi-oops-bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#1E3A5F" />
+              <stop offset="100%" stopColor="#3B1D36" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#gi-oops-bg)" />
+          <polygon points="56,56 122,36 148,74 82,94" fill="#FAF5EC" stroke="#FFFFFF" strokeWidth="2.5" />
+          <polygon points="168,36 238,54 214,92 144,74" fill="#DC2626" stroke="#FEE2E2" strokeWidth="2.5" />
+          <polygon points="88,98 156,82 178,124 110,140" fill="#22C55E" stroke="#FFFFFF" strokeWidth="2.5" />
+          <polygon points="184,86 254,98 232,142 162,128" fill="#F59E0B" stroke="#FEF08A" strokeWidth="2.5" />
+          <circle cx="192" cy="64" r="16" fill="#EF4444" stroke="#FFFFFF" strokeWidth="2.5" />
+          <text x="192" y="71" textAnchor="middle" fill="#FFFFFF" fontSize="20" fontWeight="900">!</text>
+          <circle cx="126" cy="96" r="13" fill="#FF3B5C" stroke="#FFFFFF" strokeWidth="2.5" />
+          <circle cx="126" cy="84" r="9" fill="#FF3B5C" stroke="#FFFFFF" strokeWidth="2" />
         </svg>
       );
 
     case 'find-match':
       return (
         <svg viewBox="0 0 320 180" fill="none" className={className} aria-hidden="true">
-          <rect width="320" height="180" fill="#0B292B" />
-          <circle cx="96" cy="90" r="56" fill="#134E4A" stroke="#2DD4BF" strokeWidth="3.5" />
-          <circle cx="224" cy="90" r="56" fill="#134E4A" stroke="#2DD4BF" strokeWidth="3.5" />
-          <path d="M96 58L103 74L120 75L107 86L111 102L96 93L81 102L85 86L72 75L89 74L96 58Z" fill="#FACC15" stroke="#FFFFFF" strokeWidth="2" />
-          <path d="M224 58L231 74L248 75L235 86L239 102L224 93L209 102L213 86L200 75L217 74L224 58Z" fill="#FACC15" stroke="#FFFFFF" strokeWidth="2" />
-          <circle cx="72" cy="116" r="10" fill="#FF3B5C" />
-          <circle cx="248" cy="116" r="10" fill="#38BDF8" />
+          <defs>
+            <radialGradient id="gi-fm-bg" cx="50%" cy="45%">
+              <stop offset="0%" stopColor="#134E4A" />
+              <stop offset="100%" stopColor="#062022" />
+            </radialGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#gi-fm-bg)" />
+          <circle cx="96" cy="90" r="58" fill="#F5EFE2" stroke="#FBBF24" strokeWidth="4" />
+          <circle cx="224" cy="90" r="58" fill="#F5EFE2" stroke="#FBBF24" strokeWidth="4" />
+          <circle cx="96" cy="78" r="22" fill="#141824" stroke="#FACC15" strokeWidth="2" />
+          <circle cx="224" cy="78" r="22" fill="#141824" stroke="#FACC15" strokeWidth="2" />
+          <path d="M96 62L101 73L113 74L104 82L107 94L96 88L85 94L88 82L79 74L91 73Z" fill="#FACC15" stroke="#FFFFFF" strokeWidth="1.5" />
+          <path d="M224 62L229 73L241 74L232 82L235 94L224 88L213 94L216 82L207 74L219 73Z" fill="#FACC15" stroke="#FFFFFF" strokeWidth="1.5" />
+          <circle cx="72" cy="118" r="11" fill="#FF3B5C" stroke="#FFF" strokeWidth="2" />
+          <circle cx="248" cy="118" r="11" fill="#38BDF8" stroke="#FFF" strokeWidth="2" />
+          <circle cx="122" cy="118" r="10" fill="#22C55E" stroke="#FFF" strokeWidth="2" />
+          <circle cx="198" cy="118" r="10" fill="#A855F7" stroke="#FFF" strokeWidth="2" />
         </svg>
       );
 
     case 'crash-it':
       return (
         <svg viewBox="0 0 320 180" fill="none" className={className} aria-hidden="true">
-          <rect width="320" height="180" fill="#2D1107" />
-          <ellipse cx="160" cy="92" rx="134" ry="68" fill="#1F2937" stroke="#F97316" strokeWidth="4" />
-          <g transform="translate(102 92) rotate(12)">
-            <rect x="-30" y="-20" width="60" height="40" rx="14" fill="#FF3B5C" stroke="#FFFFFF" strokeWidth="2.5" />
-            <circle cx="10" cy="0" r="8" fill="#FFE4E6" />
+          <rect width="320" height="180" fill="#1B1310" />
+          <ellipse cx="160" cy="92" rx="138" ry="70" fill="#292524" stroke="#F97316" strokeWidth="5" />
+          <ellipse cx="160" cy="92" rx="82" ry="42" stroke="#FB923C" strokeOpacity="0.35" strokeWidth="3" strokeDasharray="10 8" />
+          <g transform="translate(100 92) rotate(10)">
+            <rect x="-32" y="-22" width="64" height="44" rx="16" fill="#0F172A" stroke="#94A3B8" strokeWidth="2" />
+            <rect x="-26" y="-17" width="52" height="34" rx="12" fill="#FF3B5C" stroke="#FFFFFF" strokeWidth="2" />
+            <rect x="-8" y="-10" width="16" height="20" rx="5" fill="#1E293B" stroke="#E2E8F0" strokeWidth="1.5" />
+            <circle cx="22" cy="-9" r="4" fill="#FEF08A" />
+            <circle cx="22" cy="9" r="4" fill="#FEF08A" />
           </g>
-          <g transform="translate(218 92) rotate(-12)">
-            <rect x="-30" y="-20" width="60" height="40" rx="14" fill="#2D8CFF" stroke="#FFFFFF" strokeWidth="2.5" />
-            <circle cx="-10" cy="0" r="8" fill="#DBEAFE" />
+          <g transform="translate(220 92) rotate(-10)">
+            <rect x="-32" y="-22" width="64" height="44" rx="16" fill="#0F172A" stroke="#94A3B8" strokeWidth="2" />
+            <rect x="-26" y="-17" width="52" height="34" rx="12" fill="#2D8CFF" stroke="#FFFFFF" strokeWidth="2" />
+            <rect x="-8" y="-10" width="16" height="20" rx="5" fill="#1E293B" stroke="#E2E8F0" strokeWidth="1.5" />
+            <circle cx="-22" cy="-9" r="4" fill="#FEF08A" />
+            <circle cx="-22" cy="9" r="4" fill="#FEF08A" />
           </g>
-          <path d="M160 56L168 80L192 76L172 94L188 118L162 104L142 122L150 96L128 80L154 80L160 56Z" fill="#FACC15" stroke="#FFFFFF" strokeWidth="2" />
+          <path d="M160 54L168 78L192 74L172 94L188 118L162 104L142 122L150 96L128 78L154 78Z" fill="#FACC15" stroke="#FFFFFF" strokeWidth="2" />
         </svg>
       );
 
     case 'pizza-memory':
       return (
         <svg viewBox="0 0 320 180" fill="none" className={className} aria-hidden="true">
-          <rect width="320" height="180" fill="#331A08" />
-          <circle cx="160" cy="94" r="64" fill="#F59E0B" stroke="#78350F" strokeWidth="10" />
-          <circle cx="160" cy="94" r="54" fill="#FDE047" />
-          <path d="M160 32V156M98 94H222M116 50L204 138M204 50L116 138" stroke="#D97706" strokeWidth="3" />
-          <circle cx="140" cy="68" r="8" fill="#EF4444" />
-          <circle cx="182" cy="70" r="8" fill="#EF4444" />
-          <circle cx="136" cy="112" r="8" fill="#EF4444" />
-          <circle cx="184" cy="116" r="8" fill="#EF4444" />
-          <circle cx="160" cy="92" r="7" fill="#22C55E" />
+          <rect width="320" height="180" fill="#3B1A08" />
+          <circle cx="160" cy="92" r="66" fill="#D97706" stroke="#78350F" strokeWidth="10" />
+          <circle cx="160" cy="92" r="55" fill="#FDE047" />
+          <path d="M160 28V156M96 92H224M114 46L206 138M206 46L114 138" stroke="#B45309" strokeWidth="3" />
+          <circle cx="140" cy="64" r="9" fill="#DC2626" stroke="#FCA5A5" strokeWidth="1.5" />
+          <circle cx="184" cy="68" r="9" fill="#DC2626" stroke="#FCA5A5" strokeWidth="1.5" />
+          <circle cx="136" cy="114" r="9" fill="#DC2626" stroke="#FCA5A5" strokeWidth="1.5" />
+          <circle cx="186" cy="116" r="9" fill="#DC2626" stroke="#FCA5A5" strokeWidth="1.5" />
+          <circle cx="160" cy="92" r="8" fill="#FFFBEB" stroke="#FDE68A" strokeWidth="2" />
+          <path d="M158 88Q166 84 164 94Q157 95 158 88Z" fill="#16A34A" />
         </svg>
       );
 

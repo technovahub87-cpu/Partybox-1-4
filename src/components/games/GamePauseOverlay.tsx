@@ -19,22 +19,22 @@ export const GamePauseOverlay: React.FC<GamePauseOverlayProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="pause-modal-title"
-      className="fixed inset-0 z-40 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-[#141824]/45 p-4 backdrop-blur-md"
     >
-      <div className="animate-screen-enter w-full max-w-sm rounded-2xl border border-amber-400/35 bg-[#14141D] p-6 text-center shadow-[0_24px_70px_rgba(0,0,0,0.95)]">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-400/40 bg-amber-500/15">
-          <Pause className="h-6 w-6 text-amber-300" aria-hidden="true" />
+      <div className="animate-screen-enter w-full max-w-sm rounded-2xl border-2 border-amber-500/45 bg-[#FAF7F0] p-6 text-center shadow-[0_24px_60px_rgba(20,24,36,0.28)]">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/40 bg-amber-100">
+          <Pause className="h-6 w-6 text-amber-700" aria-hidden="true" />
         </div>
-        <div className="mt-3 text-xs font-bold uppercase tracking-wider text-amber-300">
+        <div className="mt-3 text-xs font-extrabold uppercase tracking-wider text-amber-700">
           {gameTitle}
         </div>
         <h2
           id="pause-modal-title"
-          className="mt-1 font-display text-2xl font-extrabold text-white"
+          className="mt-1 font-display text-2xl font-extrabold text-[#141824]"
         >
           Game Paused
         </h2>
-        <p className="mt-1 text-xs sm:text-sm text-slate-300">
+        <p className="mt-1 text-xs sm:text-sm text-slate-600">
           Take a breather or jump straight back into the action.
         </p>
 
@@ -51,16 +51,16 @@ export const GamePauseOverlay: React.FC<GamePauseOverlayProps> = ({
           <button
             type="button"
             onClick={onRestart}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#181822] px-4 py-2 text-sm font-bold text-white transition-colors hover:border-amber-400/55 cursor-pointer"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-stone-900/15 bg-white px-4 py-2 text-sm font-bold text-[#141824] shadow-xs transition-colors hover:border-amber-500 hover:bg-amber-50 cursor-pointer"
           >
-            <RotateCcw className="h-4 w-4 text-amber-300" aria-hidden="true" />
+            <RotateCcw className="h-4 w-4 text-amber-600" aria-hidden="true" />
             <span>Restart Match</span>
           </button>
 
           <button
             type="button"
             onClick={onBackToLobby}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-white/35 hover:text-white cursor-pointer"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-stone-900/12 bg-[#EAE4D7] px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-[#E1D9C8] cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back to Lobby</span>

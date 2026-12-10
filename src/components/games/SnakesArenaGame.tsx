@@ -749,7 +749,7 @@ export const SnakesArenaGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#0B0B10]">
+    <div className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent">
       <GameTopBar
         title="Snakes Arena"
         subtitle="Eat Apples & Starberries (+3) · Cut off rivals without hitting walls"
@@ -761,7 +761,7 @@ export const SnakesArenaGame: React.FC<ActiveGameProps> = ({
         onExit={onExitLobby}
         centerHud={
           <span
-            className={`font-mono text-base sm:text-xl font-extrabold tabular-nums ${
+            className={`rounded-full bg-[#141824] px-3 py-0.5 font-mono text-sm sm:text-base font-extrabold tabular-nums shadow-xs ${
               timeLeft <= 6 ? 'text-rose-400 animate-pulse' : 'text-emerald-300'
             }`}
           >

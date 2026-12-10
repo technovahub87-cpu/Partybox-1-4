@@ -915,7 +915,7 @@ export const SpinnerWarGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#0B0B10]">
+    <div className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent">
       <GameTopBar
         title="Spinner War"
         subtitle="Grab Turbo ⚡ & Giant ★ Cores · Knock rivals out of the bowl"

@@ -567,7 +567,7 @@ export const TripleGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#120720]">
+    <div className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent">
       <GameTopBar
         title="Triple"
         subtitle="Drag corner pad or tap 3 matching relics to claim Triples before time runs out!"
@@ -579,15 +579,15 @@ export const TripleGame: React.FC<ActiveGameProps> = ({
         onExit={onExitLobby}
         centerHud={
           <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-            <span className="rounded-full border border-purple-400/45 bg-purple-500/15 px-2.5 py-0.5 font-mono text-xs font-extrabold tabular-nums text-purple-200 inline-flex items-center gap-1">
-              <Timer className="h-3 w-3" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-purple-500/45 bg-[#141824] px-2.5 py-0.5 font-mono text-xs font-extrabold tabular-nums text-purple-200 shadow-xs">
+              <Timer className="h-3 w-3 text-purple-300" />
               {timeLeft}s
             </span>
             {players.map((p) => (
               <div
                 key={p.id}
-                className="flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white"
-                style={{ backgroundColor: `${p.color}28`, borderColor: `${p.color}99` }}
+                className="flex items-center gap-1.5 rounded-full border bg-[#141824] px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white shadow-xs"
+                style={{ borderColor: p.color }}
               >
                 <span
                   className={`player-badge-round p${p.id} flex h-5 w-5 items-center justify-center text-[10px] font-extrabold`}

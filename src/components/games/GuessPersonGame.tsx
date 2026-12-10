@@ -674,7 +674,7 @@ export const GuessPersonGame: React.FC<ActiveGameProps> = ({
   );
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#120A10]">
+    <div className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent">
       <GameTopBar
         title="Guess The Person"
         subtitle="Read progressive clues, buzz in first, and pinpoint the mystery character!"
@@ -686,17 +686,17 @@ export const GuessPersonGame: React.FC<ActiveGameProps> = ({
         onExit={onExitLobby}
         centerHud={
           <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-            <span className="rounded-full border border-rose-400/45 bg-rose-500/15 px-2.5 py-0.5 font-mono text-xs font-extrabold tabular-nums text-rose-200 inline-flex items-center gap-1">
-              <Timer className="h-3 w-3" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/45 bg-[#141824] px-2.5 py-0.5 font-mono text-xs font-extrabold tabular-nums text-rose-200 shadow-xs">
+              <Timer className="h-3 w-3 text-rose-400" />
               Case {roundNum}/{TOTAL_ROUNDS}
             </span>
             {players.map((p) => (
               <div
                 key={p.id}
-                className={`flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white ${
-                  buzzedId === p.id ? 'ring-2 ring-amber-300' : ''
+                className={`flex items-center gap-1.5 rounded-full border bg-[#141824] px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white shadow-xs ${
+                  buzzedId === p.id ? 'ring-2 ring-amber-400' : ''
                 }`}
-                style={{ backgroundColor: `${p.color}28`, borderColor: `${p.color}99` }}
+                style={{ borderColor: p.color }}
               >
                 <span
                   className={`player-badge-round p${p.id} flex h-5 w-5 items-center justify-center text-[10px] font-extrabold`}

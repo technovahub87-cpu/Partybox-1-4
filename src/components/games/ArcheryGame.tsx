@@ -1030,7 +1030,7 @@ export const ArcheryGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#071A2F]">
+    <div className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent">
       <GameTopBar
         title="Archery"
         subtitle="Hold corner button or key to draw bow, release to loose · Watch Wind!"
@@ -1042,14 +1042,14 @@ export const ArcheryGame: React.FC<ActiveGameProps> = ({
         onExit={onExitLobby}
         centerHud={
           <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-            <span className="rounded-full border border-sky-400/40 bg-sky-950/60 px-2.5 py-0.5 font-mono text-xs sm:text-sm font-extrabold tabular-nums text-sky-200">
+            <span className="rounded-full border border-sky-500/45 bg-[#141824] px-2.5 py-0.5 font-mono text-xs sm:text-sm font-extrabold tabular-nums text-sky-200 shadow-xs">
               {timeLeft}s · Wind {windDisplay}
             </span>
             {hudScores.map((h) => (
               <span
                 key={h.id}
-                className="flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white"
-                style={{ backgroundColor: `${h.color}28`, borderColor: `${h.color}99` }}
+                className="flex items-center gap-1.5 rounded-full border bg-[#141824] px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white shadow-xs"
+                style={{ borderColor: h.color }}
               >
                 <span
                   className={`player-badge-round p${h.id} flex h-5 w-5 items-center justify-center text-[10px] font-extrabold`}

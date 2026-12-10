@@ -597,7 +597,7 @@ export const FarkleGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#0A140F]">
+    <div className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent">
       <GameTopBar
         title="Farkle"
         subtitle={`First to ${TARGET_SCORE.toLocaleString()} pts wins · Pick 1s, 5s, Triples & Straights!`}
@@ -612,10 +612,10 @@ export const FarkleGame: React.FC<ActiveGameProps> = ({
             {players.map((p, idx) => (
               <div
                 key={p.id}
-                className={`flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white ${
-                  idx === activeIdx ? 'ring-2 ring-amber-300' : ''
+                className={`flex items-center gap-1.5 rounded-full border bg-[#141824] px-2.5 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white shadow-xs ${
+                  idx === activeIdx ? 'ring-2 ring-amber-400' : ''
                 }`}
-                style={{ backgroundColor: `${p.color}28`, borderColor: `${p.color}99` }}
+                style={{ borderColor: p.color }}
               >
                 <span
                   className={`player-badge-round p${p.id} flex h-5 w-5 items-center justify-center text-[10px] font-extrabold`}

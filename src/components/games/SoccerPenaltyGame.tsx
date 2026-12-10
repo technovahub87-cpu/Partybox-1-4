@@ -1338,7 +1338,7 @@ export const SoccerPenaltyGame: React.FC<ActiveGameProps> = ({
   };
 
   return (
-    <div className="relative flex h-[100dvh] w-full flex-col overflow-hidden bg-[#040B1A]">
+    <div className="relative z-10 flex h-[100dvh] w-full flex-col overflow-hidden bg-transparent">
       <GameTopBar
         title="Soccer Penalty"
         subtitle={statusPrompt}
@@ -1353,10 +1353,10 @@ export const SoccerPenaltyGame: React.FC<ActiveGameProps> = ({
             {hudStrikers.map((h) => (
               <div
                 key={h.id}
-                className={`flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white ${
-                  activeKickerId === h.id ? 'ring-2 ring-amber-300' : ''
+                className={`flex items-center gap-1.5 rounded-full border bg-[#141824] px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums text-white shadow-xs ${
+                  activeKickerId === h.id ? 'ring-2 ring-amber-400' : ''
                 }`}
-                style={{ backgroundColor: `${h.color}28`, borderColor: `${h.color}99` }}
+                style={{ borderColor: h.color }}
               >
                 <span
                   className={`player-badge-round p${h.id} flex h-5 w-5 items-center justify-center text-[10px] font-extrabold`}

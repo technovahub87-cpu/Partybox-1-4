@@ -2,6 +2,7 @@ import React from 'react';
 
 interface ArcadeBackgroundProps {
   intense?: boolean;
+  variant?: 'dark' | 'light';
 }
 
 const AMBIENT_MOTES = [
@@ -13,7 +14,47 @@ const AMBIENT_MOTES = [
   { left: '66%', top: '34%', size: 4, color: '#EC4899', delay: '2.9s' },
 ];
 
-export const ArcadeBackground: React.FC<ArcadeBackgroundProps> = ({ intense = false }) => {
+export const ArcadeBackground: React.FC<ArcadeBackgroundProps> = ({
+  intense = false,
+  variant = 'dark',
+}) => {
+  if (variant === 'light') {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 overflow-hidden bg-[#F4F1EA]"
+        style={{
+          background:
+            'linear-gradient(155deg, #F7F4ED 0%, #EFEAD8 52%, #EAE4D7 100%)',
+        }}
+      >
+        {/* Soft warm sunlit gold, mint, and coral ambient glows */}
+        <div
+          className="absolute -top-28 -left-24 h-96 w-96 rounded-full opacity-35 blur-3xl"
+          style={{ background: 'radial-gradient(circle, rgba(251,146,60,0.42) 0%, transparent 72%)' }}
+        />
+        <div
+          className="absolute top-1/4 -right-24 h-[26rem] w-[26rem] rounded-full opacity-35 blur-3xl"
+          style={{ background: 'radial-gradient(circle, rgba(45,212,191,0.34) 0%, transparent 72%)' }}
+        />
+        <div
+          className="absolute -bottom-32 left-1/3 h-96 w-96 rounded-full opacity-30 blur-3xl"
+          style={{ background: 'radial-gradient(circle, rgba(250,204,21,0.42) 0%, transparent 72%)' }}
+        />
+
+        {/* Subtle geometric drafting grid on sand-mist floor */}
+        <div
+          className="absolute inset-0 opacity-35"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(20,24,36,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(20,24,36,0.045) 1px, transparent 1px)',
+            backgroundSize: '44px 44px',
+          }}
+        />
+      </div>
+    );
+  }
+
   return (
     <div
       aria-hidden="true"

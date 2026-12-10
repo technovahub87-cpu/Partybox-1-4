@@ -421,6 +421,44 @@ class SoundEngine {
       this.playTone(540, 0.06, 'sine', 0.08, 0.01, 410);
     }
   }
+
+  public playTileCrack() {
+    this.playTone(320, 0.07, 'sawtooth', 0.09, 0, 145);
+    this.playTone(190, 0.09, 'triangle', 0.1, 0.02, 95);
+  }
+
+  public playHazardWarn() {
+    this.playTone(620, 0.08, 'triangle', 0.09, 0, 780);
+  }
+
+  public playSpotMatch(streak = 1) {
+    const mult = Math.pow(1.06, Math.min(5, Math.max(0, streak - 1)));
+    this.playTone(587.33 * mult, 0.09, 'triangle', 0.12, 0);
+    this.playTone(880 * mult, 0.13, 'triangle', 0.13, 0.05);
+    this.playTone(1174.66 * mult, 0.16, 'sine', 0.1, 0.1);
+  }
+
+  public playBumperSmash(heavy = false) {
+    const base = heavy ? 190 : 155;
+    this.playTone(base, 0.13, 'sawtooth', heavy ? 0.14 : 0.1, 0, 56);
+    this.playTone(base * 2.5, 0.07, 'triangle', 0.09, 0, base * 0.9);
+  }
+
+  public playPizzaOrder() {
+    this.playTone(523.25, 0.09, 'sine', 0.1, 0);
+    this.playTone(659.25, 0.09, 'sine', 0.1, 0.07);
+    this.playTone(783.99, 0.14, 'triangle', 0.11, 0.14);
+  }
+
+  public playPizzaSlice(perfect = false) {
+    if (perfect) {
+      [587.33, 739.99, 880, 1174.66].forEach((f, idx) =>
+        this.playTone(f, 0.12, 'triangle', 0.12, idx * 0.045)
+      );
+    } else {
+      this.playTone(480, 0.08, 'triangle', 0.11, 0, 660);
+    }
+  }
 }
 
 export const soundEngine = new SoundEngine();
